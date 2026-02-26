@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hang Thể Thao</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            padding-top: 80px;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to right, #1a3a5f, #0d1b2a);
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo a {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: #4CAF50;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #4CAF50;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #4CAF50;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-box {
+            display: none; 
+            background-color: white;
+            padding: 12px 15px;
+            border-radius: 5px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .menu-box i {
+            font-size: 20px;
+            color: #1a3a5f;
+        }
+    
+        .dropdown-menu {
+            position: fixed;
+            top: 70px;
+            left: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            width: 250px;
+            padding: 15px 0;
+            z-index: 999;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dropdown-menu.active {
+            display: block;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 25px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: #f5f5f5;
+            color: #4CAF50;
+            border-left-color: #4CAF50;
+            padding-left: 30px;
+        }
+        
+        .dropdown-menu i {
+            margin-right: 10px;
+            width: 20px;
+            color: #4CAF50;
+        }
+        
+        .header {
+            width: 100%;
+            height: 100vh;
+            background-image: url("image/20251003_072740_4x9izs77.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            color: #4CAF50;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .btn-explore {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #4CAF50;
+        }
+        
+        .btn-explore:hover {
+            background-color: transparent;
+            color: #4CAF50;
+        }
+        
+        .services {
+            display: flex;
+            width: 100%;
+            background-color: #f5f5f5;
+        }
+        
+        .service-item {
+            flex: 1;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: white;
+            color: #333;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.3);
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .service-item h3 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #1a3a5f;
+            transition: color 0.3s ease;
+        }
+        
+        .service-item p {
+            line-height: 1.6;
+            font-size: 1rem;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .service-item:hover h3,
+        .service-item:hover p {
+            color: white;
+        }
+        
+        .products-section {
+            background-color: #0d1b2a;
+            padding: 80px 10%;
+            color: white;
+            display: flex;
+            gap: 50px;
+        }
+        
+        .products-header {
+            flex: 1;
+        }
+        
+        .check-out {
+            font-family: 'Dancing Script', cursive;
+            color: #4CAF50;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .main-title {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            line-height: 1.8;
+            color: #adb5bd;
+            margin-bottom: 30px;
+        }
+        
+        .btn-inventory {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 2px solid #4CAF50;
+            color: #4CAF50;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn-inventory:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .product-list {
+            flex: 2;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .product-item {
+            flex: 1;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-img img:hover {
+            transform: scale(1.03);
+        }
+        
+        .product-item h4 {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .services-explore {
+            padding: 80px 10%;
+            background-color: #e8f5e9;
+            text-align: center;
+        }
+        
+        .explore-sub {
+            font-family: 'Dancing Script', cursive;
+            color: #1a3a5f;
+            font-size: 2.5rem;
+        }
+        
+        .explore-main {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1a3a5f;
+        }
+        
+        .services-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .service-card {
+            flex: 1;
+            max-width: 350px;
+            border: 3px solid #1a3a5f;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .card-info {
+            background-color: #1a3a5f;
+            padding: 30px 20px;
+            color: white;
+        }
+        
+        .card-info h4 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .btn-read-more {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn-read-more:hover {
+            background-color: white;
+            color: #1a3a5f;
+        }
+        
+        .contact-section {
+            background-color: #f5f5f5;
+            padding: 80px 10%;
+        }
+        
+        .contact-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1a3a5f;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .contact-section > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            background-color: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .info-item {
+            margin-bottom: 35px;
+        }
+        
+        .info-item h3 {
+            color: #4CAF50;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        
+        .info-item p {
+            color: #333;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .info-item .address-detail {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #1a3a5f;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-form h3 {
+            color: #1a3a5f;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.2);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .btn-contact {
+            background: linear-gradient(to left, #1a3a5f, #4CAF50);
+            color: white;
+            font-weight: bold;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(26, 58, 95, 0.3);
+        }
+        
+        .btn-contact:hover {
+            background: linear-gradient(to left, #0f2a44, #3d8b40);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 58, 95, 0.4);
+        }
+        
+        .map-section {
+            padding: 0 10% 80px 10%;
+        }
+        
+        .map-section h3 {
+            text-align: center;
+            color: #1a3a5f;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        footer {
+            background-color: #0d1b2a;
+            color: white;
+            text-align: center;
+            padding: 40px 10%;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: #4CAF50;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 992px) {
+            .products-section, .services-container, .contact-container {
+                flex-direction: column;
+            }
+            
+            .product-list {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-container {
+                padding: 30px;
+            }
+            
+            .nav-links {
+                display: none; 
+            }
+            
+            .menu-box {
+                display: block;
+            }
+            
+            .navbar {
+                padding: 15px 5%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .services {
+                flex-direction: column;
+            }
+            
+            .header {
+                height: 80vh;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .contact-section, .map-section {
+                padding: 60px 5%;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+            
+            body {
+                padding-top: 70px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-section h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-form h3 {
+                font-size: 1.5rem;
+            }
+            
+            .map-container {
+                height: 250px;
+            }
+            
+            .info-item .address-detail {
+                font-size: 1rem;
+            }
+            
+            .service-item {
+                padding: 40px 20px;
+            }
+            
+            .logo a {
+                font-size: 1.4rem;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .service-item:hover {
+            animation: bounce 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#">Hang<span>Sport</span></a>
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">TRANG CHỦ</a>
+            <a href="#about">GIỚI THIỆU</a>
+            <a href="#products">SẢN PHẨM</a>
+            <a href="#services">DỊCH VỤ</a>
+            <a href="#contact">LIÊN HỆ</a>
+        </div>
+        
+        <div class="menu-box" id="menuBox">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+    
+    <div class="dropdown-menu" id="dropdownMenu">
+        <a href="#home"><i class="fa-solid fa-home"></i> TRANG CHỦ</a>
+        <a href="#about"><i class="fa-solid fa-info-circle"></i> GIỚI THIỆU</a>
+        <a href="#products"><i class="fa-solid fa-tshirt"></i> SẢN PHẨM</a>
+        <a href="#services"><i class="fa-solid fa-gear"></i> DỊCH VỤ</a>
+        <a href="#contact"><i class="fa-solid fa-envelope"></i> LIÊN HỆ</a>
+    </div>
+    
+    <div class="header" id="home">
+        <div class="hero-text">
+            <h3 class="subtitle">CHÚC MỪNG NĂM MỚI</h3>
+            <h1 class="title">CÙNG ĐẶT ÁO MỚI LỘC TỚI CẢ NĂM</h1>
+            <a href="#products" class="btn-explore">KHÁM PHÁ NGAY</a>
+        </div>
+    </div>
+    
+    <!-- SERVICES 3 CỘT -->
+    <div class="services" id="about">
+        <div class="service-item">
+            <h3>CHẤT LƯỢNG CAO</h3>
+            <p>
+                Quần áo được làm từ chất liệu cao cấp, thấm hút mồ hôi tốt, mang lại cảm giác thoải mái tối đa khi thi đấu.
+            </p>
+        </div>
+
+        <div class="service-item">
+            <h3>THIẾT KẾ ĐỘC QUYỀN</h3>
+            <p>
+                Thiết kế hiện đại, màu sắc bắt mắt với logo độc quyền của các CLB nổi tiếng và đội tuyển quốc gia.
+            </p>
+        </div>
+
+        <div class="service-item">
+            <h3>BẢO HÀNH DÀI HẠN</h3>
+            <p>
+                Cam kết bảo hành sản phẩm lên đến 12 tháng, đổi trả trong vòng 30 ngày nếu có lỗi từ nhà sản xuất.
+            </p>
+        </div>
+    </div>
+    
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+        <div class="products-header">
+            <h3 class="check-out">Khám phá</h3>
+            <h1 class="main-title">SẢN PHẨM NỔI BẬT</h1>
+            <p class="description">
+                Chúng tôi cung cấp đầy đủ trang phục bóng đá từ áo đấu, quần đùi, tất, giày đến các phụ kiện hỗ trợ. Tất cả đều là hàng chính hãng với giá cả cạnh tranh nhất thị trường.
+            </p>
+            <a href="#" class="btn-inventory">XEM TẤT CẢ SẢN PHẨM</a>
+        </div>
+
+        <div class="product-list">
+            <div class="product-item">
+                <div class="product-img">
+                    <img
+                        src="image/aobarca.png"
+                        alt="ÁO BÓNG ĐÁ BARCELONA 2026"
+                    />
+                </div>
+                <h4>ÁO BÓNG ĐÁ BARCELONA 2026</h4>
+                <span class="price">799.000 VND</span>
+            </div>
+
+            <div class="product-item">
+                <div class="product-img">
+                    <img
+                        src="image/giay.jpg"
+                        alt="Giày bóng đá Adidas"
+                    />
+                </div>
+                <h4>GIÀY BÓNG ĐÁ ADIDAS</h4>
+                <span class="price">2.499.000 VND</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SERVICES EXPLORE SECTION -->
+    <section class="services-explore" id="services">
+        <div class="services-title">
+            <h3 class="explore-sub">Dịch vụ</h3>
+            <h1 class="explore-main">CỦA CHÚNG TÔI</h1>
+        </div>
+        <div class="services-container">
+            <div class="service-card">
+                <div class="card-img">
+                    <img
+                        src="image/aothietke.jpg"
+                        alt="Thiết kế áo đội"
+                    />
+                </div>
+                <div class="card-info">
+                    <h4>Thiết kế áo đội riêng</h4>
+                    <a href="#" class="btn-read-more">Tìm hiểu thêm</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="card-img">
+                    <img
+                        src="image/giaohang.png"
+                        alt="Vận chuyển nhanh"
+                    />
+                </div>
+                <div class="card-info">
+                    <h4>Giao hàng siêu tốc 2h</h4>
+                    <a href="#" class="btn-read-more">Tìm hiểu thêm</a>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="card-img">
+                    <img
+                        src="image/tuvan.webp"
+                        alt="Tư vấn chuyên nghiệp"
+                    />
+                </div>
+                <div class="card-info">
+                    <h4>Tư vấn chuyên nghiệp</h4>
+                    <a href="#" class="btn-read-more">Tìm hiểu thêm</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+        <p>Chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7</p>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <h3>ADDRESS</h3>
+                    <p class="address-detail">331 NGỌC MAI<br>THÀNH MAI, QUẢNG THÀNH</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>EMAIL</h3>
+                    <p>HANGSPORT@GMAIL.COM</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>TELEPHONE</h3>
+                    <p>0912 36 36 36</p>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>GỬI TIN NHẮN</h3>
+                
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">HỌ TÊN</label>
+                        <input type="text" id="name" name="name" class="form-control" placeholder="Nhập họ tên của bạn" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">EMAIL</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Nhập địa chỉ email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">NỘI DUNG</label>
+                        <textarea id="message" name="message" class="form-control" placeholder="Nhập nội dung tin nhắn..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-contact">GỬI TIN NHẮN</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- MAP SECTION -->
+    <section class="map-section">
+        <h3>BẢN ĐỒ CHI NHÁNH</h3>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30036.169431817372!2d105.7849344!3d19.775488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3136f870a13c0d9b%3A0xde99613835ad8cd7!2zQuG7h25oIHZp4buHbiBOaGkgVGhhbmggSMOzYQ!5e0!3m2!1svi!2s!4v1772084777515!5m2!1svi!2s"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <h3>HANGSPORT - QUẦN ÁO BÓNG ĐÁ CHÍNH HÃNG</h3>
+        <p>Địa chỉ: 331 NGỌC MAI, THÀNH MAI, QUẢNG THÀNH</p>
+        <p>Hotline: 0912 36 36 36 | Email: hangsport@gmail.com</p>
+        <div class="footer-links">
+            <a href="#home">Trang chủ</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#products">Sản phẩm</a>
+            <a href="#services">Dịch vụ</a>
+            <a href="#contact">Liên hệ</a>
+        </div>
+        <p>&copy; 2026 HangSport. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script>
+        // Xử lý menu dropdown
+        const menuBox = document.getElementById('menuBox');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        
+        menuBox.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+        
+        // Click ra ngoài để đóng menu
+        document.addEventListener('click', function(e) {
+            if (!menuBox.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+        
+        // Đóng menu khi click vào link
+        dropdownMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                dropdownMenu.classList.remove('active');
+            });
+        });
+        
+        // Cuộn mượt khi nhấp vào liên kết
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
